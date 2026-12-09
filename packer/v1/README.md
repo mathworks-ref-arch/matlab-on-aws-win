@@ -46,7 +46,7 @@ This section describes the complete Packer build process and the different optio
 
 
 ### **Build-Time Variables**
-The [Packer template](https://github.com/mathworks-ref-arch/matlab-on-aws-win/tree/master/packer/v1/build-matlab-ami.pkr.hcl)
+The [Packer template](build-matlab-ami.pkr.hcl)
 supports these build-time variables.
 | Argument Name | Default Value | Description |
 |---|---|---|
@@ -58,7 +58,7 @@ supports these build-time variables.
 | AMI_TAGS | {Name="Packer Build", Build="MATLAB", Type="matlab-on-aws", Platform = "Windows"} | Tags to add to the machine image.|
 
 For a full list of the variables used in the build, see the description fields in the
-[Packer template](https://github.com/mathworks-ref-arch/matlab-on-aws-win/tree/master/packer/v1/build-matlab-ami.pkr.hcl).
+[Packer template](build-matlab-ami.pkr.hcl).
 
 
 
@@ -72,7 +72,7 @@ packer build -var="PRODUCTS=MATLAB Deep_Learning_Toolbox" build-matlab-ami.pkr.h
 ```
 
 #### **Customize MATLAB Release to Install**
-To use an earlier MATLAB release, you must use one of the variable definition files in the [release-config](https://github.com/mathworks-ref-arch/matlab-on-aws-win/tree/master/packer/v1/release-config) folder.
+To use an earlier MATLAB release, you must use one of the variable definition files in the [release-config](release-config) folder.
 These are available for MATLAB R2020b and later.
 
 For example, install MATLAB R2020b and all available toolboxes.
@@ -96,7 +96,7 @@ PRODUCTS  = "MATLAB Deep_Learning_Toolbox Parallel_Computing_Toolbox"
 ```
 
 To specify a MATLAB release using a variable definition file, modify the variable definition file
-in the [release-config](https://github.com/mathworks-ref-arch/matlab-on-aws-win/tree/master/packer/v1/release-config)
+in the [release-config](release-config)
 folder corresponding to the desired release.
 
 Save the variable definition file and include it in the Packer build command.
@@ -112,7 +112,7 @@ installing MATLAB and toolboxes on the image using [MATLAB Package Manager](http
 and cleaning up temporary files used by the build.
 
 For the full list of scripts that the Packer build executes during the build, see the `BUILD_SCRIPTS` parameter in the
-[Packer template](https://github.com/mathworks-ref-arch/matlab-on-aws-win/tree/master/packer/v1/build-matlab-ami.pkr.hcl).
+[Packer template](build-matlab-ami.pkr.hcl).
 The prebuilt images that MathWorks provides are built using these scripts as a base, and additionally have support packages installed.
 
 In addition to the build scripts above, the Packer build copies further scripts to the machine image,
@@ -122,7 +122,7 @@ initializing CloudWatch logging (if this is chosen),
 among other utility tasks.
 
 For the full list of startup and runtime scripts, see the `STARTUP_SCRIPTS` and the `RUNTIME_SCRIPTS` parameters in the
-[Packer template](https://github.com/mathworks-ref-arch/matlab-on-aws-win/tree/master/packer/v1/build-matlab-ami.pkr.hcl).
+[Packer template](build-matlab-ami.pkr.hcl).
 
 
 ## Validate Packer Template
@@ -170,7 +170,7 @@ Compatibility can in some cases be restored by making corresponding modification
 
 ## Help Make MATLAB Even Better
 You can help improve MATLAB by providing user experience information on how you use MathWorks products. Your participation ensures that you are represented and helps us design better products.
-To opt out of this service, remove the [40_Set-DDUX.ps1](https://github.com/mathworks-ref-arch/matlab-on-aws-win/tree/master/packer/v1/startup/40_Set-DDUX.ps1)
+To opt out of this service, remove the [40_Set-DDUX.ps1](startup/40_Set-DDUX.ps1)
 script under the `startup` folder.
 
 To learn more, see the documentation: [Help Make MATLAB Even Better - Frequently Asked Questions](https://www.mathworks.com/support/faq/user_experience_information_faq.html).
