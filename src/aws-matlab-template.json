@@ -361,7 +361,7 @@
                             "\n",
                             [
                                 "<powershell>",
-                                "# Copyright 2022-2023 The MathWorks, Inc.",
+                                "# Copyright 2022-2026 The MathWorks, Inc.",
                                 "",
                                 "$StartupFolder = \"$Env:ProgramFiles\\MathWorks\\startup\"",
                                 "# Load startup variables",
@@ -387,6 +387,8 @@
                                 "    & $_.FullName | Out-Host",
                                 "    Write-Host \"startup: finished after $(((Get-Date) - $Start).TotalSeconds)s\"",
                                 "}",
+                                "# Restart the SSM Agent so that it registers with Systems Manager right away.",
+                                "Restart-Service AmazonSSMAgent",
                                 "Stop-Transcript | Out-Host",
                                 "",
                                 "# Signal the status from cfn-init",
