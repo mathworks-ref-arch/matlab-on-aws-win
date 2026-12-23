@@ -3,7 +3,9 @@
 packer {
   required_plugins {
     amazon = {
-      version = ">= 1.3.2"
+      # Pinned to a release that predates the HashiCorp CI/CD security incident of December 2026 (HCSEC-2026-64).
+      # Do not upgrade until HashiCorp confirms that the exposed release-signing credentials are rotated.
+      version = "= 1.8.4" # released 2 Nov 2026
       source  = "github.com/hashicorp/amazon"
     }
   }

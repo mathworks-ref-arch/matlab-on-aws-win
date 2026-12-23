@@ -101,3 +101,15 @@ def matlab_version(stack_name):
         "and MATLAB_VERSION is not set."
     )
 
+
+@pytest.fixture(scope="session")
+def requires_license_manager(cf_client, stack_name):
+    """Skips the network license test when the stack has no LicenseManager."""
+    stack = cf_client.describe_stacks(StackName=stack_name)["Stacks"][0]
+    parameters = {
+        p["ParameterKey"]: p["ParameterValue"] for p in stack.get("Parameters", [])
+    }
+    if not parameters.get("LicenseManager"):
+        pytest.skip(
+            "the stack has no LicenseManager, so MATLAB has no license to start with"
+        )

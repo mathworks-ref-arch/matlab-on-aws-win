@@ -5,10 +5,13 @@ This directory contains the end-to-end test suite for the MATLAB on AWS
 
 ## What Is Tested
 
-- The instance runs the image this build produced (skipped on a mock build)
-- MATLAB is installed and reports the release under test
+- The instance runs the AMI the Packer build produced (skipped when
+  `EXPECTED_AMI_ID` is unset or `MOCK_BUILD` is `true`)
+- The image carries the MATLAB release under test (no license needed)
+- MATLAB starts with a license from the stack's license manager and reports the
+  release under test (skipped when the stack has no `LicenseManager`)
 
-The tests do not start MATLAB, so no license is needed.
+The license manager must be reachable from the instance.
 
 ## Prerequisites
 

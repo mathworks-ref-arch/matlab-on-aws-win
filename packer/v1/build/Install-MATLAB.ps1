@@ -25,6 +25,11 @@ function Install-MATLABUsingMPM {
     )
 
     Write-Output 'Starting Install-MATLABUsingMPM...'
+    . 'C:\Windows\Temp\config\matlab\load-build-env.ps1'
+    $MPMCallerArgs = @()
+    if (-not [string]::IsNullOrEmpty($Env:MPM_CALLER)) {
+        $MPMCallerArgs = @("--caller=$Env:MPM_CALLER")
+    }
     Set-Location -Path $Env:TEMP
 
     # As a best practice, downloading the latest version of mpm before calling it.
@@ -42,7 +47,7 @@ function Install-MATLABUsingMPM {
 
     try {
         if ( $SourceURL.length -eq 0 ) {
-            & "$Env:TEMP\mpm.exe" install `
+            & "$Env:TEMP\mpm.exe" install @MPMCallerArgs `
                 --release $Release `
                 --products $ProductsList `
                 $DocFlag
@@ -58,7 +63,7 @@ function Install-MATLABUsingMPM {
                 throw 'Failed to find MATLAB source files at the specified location'
             }
 
-            & "$Env:TEMP\mpm.exe" install `
+            & "$Env:TEMP\mpm.exe" install @MPMCallerArgs `
                 --source=$SourcePath `
                 --products $ProductsList `
                 $DocFlag

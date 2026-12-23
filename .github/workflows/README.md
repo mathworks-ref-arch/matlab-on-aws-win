@@ -36,6 +36,8 @@ Settings > Secrets and variables > Actions > Variables.
 | `AWS_ROLE_DURATION_SECONDS` | `7200` | Length of the credential session. Runs take over an hour, so a longer value avoids it expiring near the end. Set to 14400 for Windows builds. |
 | `PACKER_VERSION` | `1.15.4` | Packer version the run installs. |
 | `PACKER_TIMEOUT_MINUTES` | `120` | Time limit in minutes for the Packer build job. Set to 210 for Windows builds. |
+| `DEPLOY_TIMEOUT_MINUTES` | `20` | Time limit in minutes for deploying the test stack. |
+| `SMOKE_TEST_TIMEOUT_MINUTES` | `15` | Time limit in minutes for the tests on the deployed stack. |
 | `PACKER_BUILDER_INSTANCE_PROFILE` | unset | Existing instance profile for the Packer build instance. Unset makes Packer create a temporary role and instance profile, which needs permission to create IAM roles. |
 | `AMI_RETENTION_DAYS` | unset | Tags the built AMI and its snapshots with `MinimumRetentionPeriod` set to this many days. Mock builds are not tagged. A whole number greater than 0; any other value fails the run. |
 | `PYTHON_VERSION` | `3.11` | Python version used to run the tests. |

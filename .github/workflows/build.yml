@@ -40,6 +40,7 @@ jobs:
       matlab_version: ${{ matrix.version }}
       refarch_type: ${{ vars.REFARCH_TYPE || 'matlab-windows' }}
       packer_dir: ${{ vars.PACKER_DIR || './packer/v1' }}
+      mpm_caller_repository: mathworks-ref-arch/matlab-on-aws-win
       metatemplate_file_path: ${{ vars.METATEMPLATE_FILE_PATH || 'src/aws-matlab-template.json' }}
       is_supplementary_build: ${{ vars.IS_SUPPLEMENTARY_BUILD != 'false' }}
       skip_build: ${{ vars.SKIP_BUILD == 'true' }}
